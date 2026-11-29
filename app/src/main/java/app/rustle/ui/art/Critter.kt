@@ -185,13 +185,20 @@ object Critter {
 
     /** Extra fluff: little tufts sticking out of his flanks. */
     private fun fluff(fig: Buf, s: Sprite, body: Int, line: Int) {
-        val c = Sprites.lit(body, 20)
-        fig.under(line) {
-            for (y in (s.top + (s.bottom - s.top) / 3) until s.bottom - 3 step 4) for (side in listOf(-1, 1)) {
+        // Soft bumps along the flanks below the face (#16): the drawn outline steps a pixel out and the fur fills in
+        // behind it, so he looks rounder and fluffier instead of growing dark spikes, on a light background too.
+        val from = (if (s.eyes.isEmpty()) s.top + (s.bottom - s.top) / 3 else s.eyes.maxOf { it.y1 } + 2)
+        val fur = Sprites.lit(body, 10)
+        for (y in from until s.bottom - 2) {
+            if ((y - from) % 4 == 3) continue
+            for (side in listOf(-1, 1)) {
                 var x = if (side < 0) 0 else W - 1
                 while (x in 0 until W && !s.filled(x, y)) x -= side
-                if (x !in 0 until W) continue
-                p(x + side, y, c); p(x + side, y + 1, c); p(x + side * 2, y, c)
+                if (x !in 0 until W || x + side !in 0 until W) continue
+                val edge = fig.get(x, y)
+                val inner = (x - side).takeIf { s.filled(it, y) }?.let { fig.get(it, y) } ?: fur
+                fig.p(x + side, y, edge)
+                fig.p(x, y, inner)
             }
         }
     }

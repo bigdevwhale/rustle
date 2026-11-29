@@ -27,6 +27,8 @@ data class NookScene(
     val pettedTick: Int = -100,
     /** The weather outside the window, if known. */
     val wx: Wx? = null,
+    /** The lamp as switched by hand (#13); null when it switches itself with the dark and the evening. */
+    val lamp: Boolean? = null,
 )
 
 /**
@@ -853,10 +855,16 @@ object Nook {
         b.rect(x - 1, 32, 3, 2, BRASS.b)
         for (i in 0 until 6) b.rect(x - 2 - i, 34 + i, 5 + 2 * i, 1, if (i == 0) ENAMEL.l else if (i < 3) ENAMEL.b else ENAMEL.d)
         b.rect(x - 7, 40, 15, 1, ENAMEL.dd); b.p(x - 4, 36, ENAMEL.hi)
-        val on = s.dark || s.hour < 7.5f || s.hour >= 18f
+        val on = lampOn(s)
         b.ell(x, 42, 2, 1, if (on) rgb(0xFFF8D0) else CREAM.d)
         if (on) { lights += Light(76, 44, 92f, .8f, rgb(0xFFD890)); for (k in 0 until 6) b.p(x - 6 + k * 2 + (k % 2), 44 + k / 2, rgb(0xFFF0C0), .25f) }
     }
+
+    /** Whether the lamp is lit: as switched by hand, else in the dark and from evening till morning. */
+    fun lampOn(s: NookScene) = s.lamp ?: (s.dark || s.hour < 7.5f || s.hour >= 18f)
+
+    /** A tap at [x], [y] (nook pixels) on the hanging lamp, if there is one (#13). */
+    fun onLamp(s: NookScene, x: Float, y: Float) = "lamp" in s.built && x in 66f..86f && y in 12f..46f
 
     private fun dust(b: Buf) {
         for ((x, y) in listOf(186 to FLOOR, 176 to FLOOR + 1, 58 to FLOOR + 1)) { b.ell(x, y, 4, 3, rgb(0x9A9890)); b.p(x - 1, y - 2, rgb(0xC8C6C0)); b.p(x + 2, y - 1, rgb(0x7A7870)) }

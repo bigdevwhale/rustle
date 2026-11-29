@@ -336,4 +336,8 @@
     <string name="w_cloth_stock">В запасе: %1$d</string>
     <string name="w_sew">Сшить</string>
     <string name="w_cloth_full">Пока хватит: трёх вполне достаточно.</string>
+    <string name="e_net_wifi">нужен Wi-Fi</string>
+    <string name="e_net_done">завтра</string>
+    <string name="h_net_wifi">В Сеть %1$s ходит только по Wi-Fi, а телефон сейчас на мобильном интернете. Подключитесь к Wi-Fi – и он сможет заглянуть туда на %2$d минут, раз в день.</string>
+    <string name="h_net_done">Сегодня %1$s уже был в Сети. Завтра можно снова.</string>
 </resources>

@@ -336,4 +336,8 @@
     <string name="w_cloth_stock">In the drawer: %1$d</string>
     <string name="w_sew">Sew</string>
     <string name="w_cloth_full">That will do for now: three is plenty.</string>
+    <string name="e_net_wifi">needs Wi-Fi</string>
+    <string name="e_net_done">tomorrow</string>
+    <string name="h_net_wifi">%1$s goes into the Net only along Wi-Fi: the phone is on mobile data now. Catch a Wi-Fi network and he can pop in for %2$d minutes, once a day.</string>
+    <string name="h_net_done">%1$s has been in the Net today already. Tomorrow he can go again.</string>
 </resources>

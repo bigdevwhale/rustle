@@ -6,6 +6,23 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. The release notes carry it, and the chat bot posts those lines.
 -->
 
+## [1.5.0] - 2026-11-29
+
+### Added
+- **The lamp by hand (#13):** a tap on the lamp in the nook switches it on or off; after six hours it goes back to lighting itself with the dark and the evening.
+
+### Fixed
+- **The fluff (#16):** "Cuddly" no longer grows dark spikes round him and a brown patch by the cheek; the fluff is a soft, rounder outline below the face, on a light background too.
+- **Pale hints (#15):** a phone's own dark mode for apps no longer greys the paper cards and lightens their ink; hints, bubbles and plates stay readable.
+- **The Net (#14):** its plate is always there now and says why he can't go – no Wi-Fi, or been today – instead of vanishing.
+
+<!-- tg
+Лампу в домике можно включать и выключать нажатием
+Шуршик-неженка теперь просто пушистый, без тёмных колючек и пятна у щеки
+Подсказки снова читаются при тёмной теме телефона
+Плашка «Сеть» больше не пропадает: она подскажет, что нужен Wi-Fi или что сегодня он уже там был
+-->
+
 ## [1.4.0] - 2026-11-23
 
 New places, a new kind and a fix from players (#9, #10, #12).

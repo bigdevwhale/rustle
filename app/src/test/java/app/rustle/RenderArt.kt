@@ -82,6 +82,18 @@ class RenderArt {
 
     @Test fun species() = sheet("species", app.rustle.domain.Species.entries.map { Look(it.body, it.accent, species = it) })
 
+    /** Stroked three hundred times (#16): the fluff, on the light glass of the clean-up as well as the dark nook. */
+    @Test fun cuddly() {
+        val looks = app.rustle.domain.Species.entries.map { Look(it.body, it.accent, setOf(Trait.CUDDLY), setOf("cap"), species = it) }
+        sheet("cuddly", looks, Pose.SUN)
+        Art.still = true
+        val cols = 4
+        val b = Buf(cols * (Critter.W + 4), (looks.size + cols - 1) / cols * (Critter.H + 4))
+        b.d.fill(0xFFA8C8E0.toInt())
+        looks.forEachIndexed { i, l -> b.blit(Critter.draw(l, Pose.SUN, 120), (i % cols) * (Critter.W + 4) + 2, (i / cols) * (Critter.H + 4) + 2) }
+        save(b, "cuddly-light", 5)
+    }
+
     /** Every kind in a row: poses, then other colours, patterns, traits and clothes. */
     @Test fun kinds() {
         Art.still = true

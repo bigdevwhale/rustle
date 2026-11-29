@@ -126,4 +126,13 @@ data class State(
     val pickMin: Int = -1,
     /** Dishes cooked ahead and put by in the pantry, by key (#3). */
     val larder: Map<String, Int> = emptyMap(),
-)
+    /** The lamp switched by hand (#13): on or off, and when; it goes back to switching itself after [LAMP_HOLD]. */
+    val lampOn: Boolean = false,
+    val lampAt: Long = 0,
+) {
+    /** The lamp as switched by hand, or null when it switches itself. */
+    fun lamp(now: Long): Boolean? = lampOn.takeIf { lampAt > 0 && now - lampAt < LAMP_HOLD }
+}
+
+/** How long a lamp switched by hand stays as it was put. */
+const val LAMP_HOLD = 6 * HOUR

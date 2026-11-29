@@ -80,6 +80,7 @@ fun HomeScreen(h: Home, phone: Phone, nav: Nav) {
     val scene = NookScene(
         look = h.look, pose = pose, level = phone.level, charging = phone.charging, hour = h.hour, dark = phone.dark, sunny = phone.sunny,
         dusty = phone.storage > .85f || h.cleanDue, built = h.placed, shelf = h.best, sproutDays = h.days, pettedTick = pettedTick, wx = h.wx,
+        lamp = h.s.lamp(h.now),
     )
     val away = h.away
     val asleep = h.asleep
@@ -98,6 +99,8 @@ fun HomeScreen(h: Home, phone: Phone, nav: Nav) {
             detectTapGestures { at ->
                 // Only a tap on him counts: the scene is the nook scaled to the full width.
                 val k = size.width / Nook.W.toFloat()
+                // a tap on the lamp switches it (#13), for a few hours; then it goes back to switching itself
+                if (Nook.onLamp(scene, at.x / k, at.y / k)) { val on = !Nook.lampOn(scene); c.write { store.update { it.copy(lampOn = on, lampAt = System.currentTimeMillis()) } }; return@detectTapGestures }
                 if (!Nook.onHim(scene, lastTick, at.x / k, at.y / k)) return@detectTapGestures
                 when (pose) {
                     Pose.AWAY -> Unit
@@ -224,7 +227,12 @@ private fun Errands(h: Home, phone: Phone, nav: Nav) {
     val idle = h.away == null && h.asleep == null && h.surfing == null
     if (idle && h.cleanDue) plates += { m -> Errand(stringResource(R.string.e_clean), stringResource(if (h.s.cloths > 0) R.string.e_clean_go else R.string.e_clean_cloth), h.s.cloths > 0, m) {
         if (h.s.cloths > 0) nav.go(Overlay.Clean) else nav.go(Overlay.Card("clean")) } }
-    if (idle && app.rustle.domain.Net.canGo(h.s, h.now, phone.wifi)) plates += { m -> Errand(stringResource(R.string.e_net), stringResource(R.string.e_net_go, app.rustle.domain.Net.MINUTES), true, m) { nav.go(Overlay.Card("net")) } }
+    // The Net (#14): there all the time, saying why not when he can't go – no Wi-Fi, or been already today
+    if (idle && h.s.onboarded && h.s.netAt == 0L) {
+        val go = app.rustle.domain.Net.canGo(h.s, h.now, phone.wifi)
+        val today = h.s.netDay == app.rustle.domain.World.dayOf(h.now)
+        plates += { m -> Errand(stringResource(R.string.e_net), when { go -> stringResource(R.string.e_net_go, app.rustle.domain.Net.MINUTES); today -> stringResource(R.string.e_net_done); else -> stringResource(R.string.e_net_wifi) }, go, m) { nav.go(Overlay.Card("net")) } }
+    }
     val goal = Catalog.builds.firstOrNull { it.kind == app.rustle.domain.Kind.TOOL && it.key !in h.s.built } ?: Catalog.builds.firstOrNull { it.key !in h.s.built }
     if (goal != null) plates += { m -> Errand(stringResource(R.string.e_make), goal.name.of(h.ru), Catalog.canPay(h.s.inv, goal.cost), m) { nav.go(Overlay.Card("goal")) } }
     if (plates.isEmpty()) return
@@ -336,6 +344,9 @@ private fun NetCard(h: Home, phone: Phone, done: () -> Unit = {}) {
     val n = app.rustle.domain.Net.MINUTES
     Panel(Modifier.fillMaxWidth(), fill = C.note) {
         Text(stringResource(R.string.h_net_t), style = T.Name)
+        val today = h.s.netDay == app.rustle.domain.World.dayOf(h.now)
+        if (today) { Text(stringResource(R.string.h_net_done, h.name), style = T.Small); return@Panel }
+        if (!phone.wifi) { Text(stringResource(R.string.h_net_wifi, h.name, n), style = T.Small); return@Panel }
         Text(stringResource(R.string.h_net_text, h.name, n), style = T.Small)
         PixelButton(stringResource(R.string.h_net_go), {
             c.write { goNet(phone.wifi) }
