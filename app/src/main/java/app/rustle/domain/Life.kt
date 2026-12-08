@@ -47,6 +47,13 @@ object Loot {
     fun bonus(mood: Double, full: Double, minutes: Int): Int =
         (if (mood >= CHEERFUL && minutes >= 25) 1 else 0) - (if (mood <= GLUM) 1 else 0) - (if (full <= HUNGRY) 1 else 0)
 
+    /**
+     * Every find of a place already seen: he knows each corner of it, and brings one more from an outing there of
+     * 25 minutes or longer (#17) – the counter has somewhere to lead.
+     */
+    fun knows(d: District, seen: Collection<String>): Boolean = Catalog.of(d).let { p -> p.isNotEmpty() && p.all { it.key in seen } }
+    fun knowsBonus(d: District, seen: Collection<String>, minutes: Int): Int = if (minutes >= 25 && knows(d, seen)) 1 else 0
+
     fun roll(d: District, minutes: Int, finished: Boolean, backpack: Boolean, telescope: Boolean, seed: Long, seen: Set<String> = emptySet(), pity: Boolean = false, bonus: Int = 0): List<Find> {
         val base = count(minutes, finished, backpack)
         val n = if (base == 0) 0 else (base + bonus).coerceAtLeast(1)
@@ -200,7 +207,7 @@ object World {
         val minutes = ((end - trip.start) / MIN).toInt()
         val finished = !trip.cut && (trip.minutes == 0 || end >= trip.due)
         val long = finished && minutes >= 45
-        val bonus = Loot.bonus(Needs.mood(s, trip.start), Needs.full(s, trip.start), minutes)
+        val bonus = Loot.bonus(Needs.mood(s, trip.start), Needs.full(s, trip.start), minutes) + Loot.knowsBonus(trip.district, s.seen.keys, minutes)
         val finds = Loot.roll(trip.district, minutes, finished, "backpack" in s.wear && "backpack" in s.built, "telescope" in s.built, trip.start,
             s.seen.keys, pity = long && s.dryLong >= Loot.PITY - 1, bonus = bonus)
         var inv = s.inv

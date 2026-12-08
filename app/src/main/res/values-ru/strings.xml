@@ -25,7 +25,7 @@
     <string name="n_home">%1$s вернулся</string>
     <string name="n_home_b">Загляни в рюкзак.</string>
     <string name="n_woke">%1$s проснулся</string>
-    <string name="n_woke_b">Посмотри, как прошла ночь.</string>
+    <string name="n_woke_b">Пожелай ему доброго утра.</string>
     <string name="h_away">%1$s в пути: %2$s</string>
     <string name="h_away_due">Вернётся в %1$s, через %2$d мин</string>
     <string name="h_away_free">Вернётся, когда возьмёшь телефон в руки.</string>
@@ -34,6 +34,7 @@
     <string name="h_call_home">Позвать домой</string>
     <string name="h_shh">Тш-ш… ещё пять минуточек…</string>
     <string name="h_asleep">Лёг в %1$s. Заснёт, когда отложишь телефон, а проснётся, когда утром после пяти разблокируешь его.</string>
+    <string name="h_woke">Проснулся в %1$s и ждёт, когда ты пожелаешь ему доброго утра. Тогда расскажет, как спалось, и отдаст, что принёс из сна.</string>
     <string name="h_morning">Доброе утро</string>
     <string name="h_scarf">Бр-р. Хорошо, что есть шарфик. Подключишь зарядку?</string>
     <string name="h_full">Сытость</string>
@@ -91,7 +92,7 @@
     <string name="t_free">Пока не возьму телефон</string>
     <string name="t_min">%1$d мин</string>
     <string name="t_free_hint">Гуляет, пока телефон лежит. Возьмёшь в руки — вернётся.</string>
-    <string name="t_expect">Если дойдёт до конца, принесёт около %1$d находок</string>
+    <string name="t_expect">Если дойдёт до конца, находок будет около %1$d</string>
     <string name="t_go">Отправить</string>
     <string name="t_rules">Положи телефон экраном вниз и займись своим. Заглянуть ненадолго можно, но если экран горит долго, он повернёт назад.</string>
     <string name="t_log">Дневник вылазок</string>
@@ -134,6 +135,7 @@
     <string name="t_how_long_note">в минутах · ∞ — пока не возьмёшь телефон</string>
     <string name="t_locked_short">сначала смастерить: %1$s</string>
     <string name="t_found">найдено %1$d из %2$d</string>
+    <string name="t_found_all">всё найдено ✓ · +1 находка</string>
     <string name="t_free_short">без срока</string>
     <string name="t_log_open">Дневник вылазок (%1$d)</string>
     <string name="w_place_short">Поставить</string>
@@ -229,6 +231,7 @@
     <string name="nd_full_how">Падает весь день сама по себе. Корми его из кладовки; блюда с кухни сытнее, чем просто еда.</string>
     <string name="nd_full_does">0–1 сухарик — он голоден и приносит на одну находку меньше.</string>
     <string name="mood_plus">Хорошее настроение: +1 находка</string>
+    <string name="knows_plus">Знает здесь каждый угол: +1 находка</string>
     <string name="mood_minus">Грустит: −1 находка</string>
     <string name="hungry_minus">Голоден: −1 находка</string>
     <string name="a_intro">Успей до конца воскресенья: за каждую выполненную он что-нибудь подарит в ответ.</string>

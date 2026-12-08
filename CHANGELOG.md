@@ -6,6 +6,20 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. The release notes carry it, and the chat bot posts those lines.
 -->
 
+## [1.6.0] - 2026-12-08
+
+### Changed
+- **Good morning is yours to say (#11):** the morning's first unlock still wakes him, but he waits to be greeted: the home reads «Woke at 7:12 and waits for you to say good morning» with the Good morning button, and only then tells how the night went and hands over what he brought from his dreams. The notification asks the same. A morning greeted this way counts for the Early bird; a night not greeted by two in the afternoon is told on its own.
+- **A place known by heart (#17):** once every find of a place is found, it reads «all found ✓ · +1 find» – he knows every corner there and brings one find more from an outing of 25 minutes or longer.
+
+### Fixed
+- «About 1 finds» on the outing screen reads right in Russian.
+
+<!-- tg
+Шуршик больше не рассказывает про ночь сам: утром он ждёт, когда ты пожелаешь ему доброго утра
+Место, где найдено всё, теперь даёт +1 находку с каждой вылазки от 25 минут – он знает там каждый угол
+-->
+
 ## [1.5.0] - 2026-11-29
 
 ### Added

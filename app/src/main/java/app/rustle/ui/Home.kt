@@ -28,6 +28,8 @@ class Home(val s: State, val now: Long, val ru: Boolean) {
     val placed: Set<String> = Catalog.placed(s.built, s.place)
     val away = s.trip?.takeIf { it.ended == 0L && !it.over(now) }
     val asleep = s.night?.takeIf { it.ended == 0L }
+    /** Woke on the morning's first unlock and waits to be told good morning (#11). */
+    val woke = s.night?.takeIf { it.ended > 0L }
     /** When he went into the Net, while he is there (#1). */
     val surfing: Long? = s.netAt.takeIf { app.rustle.domain.Net.inNet(s, now) }
     /** A week since the last spring-clean (#1). */

@@ -141,6 +141,10 @@ fun HomeScreen(h: Home, phone: Phone, nav: Nav) {
                     Text(stringResource(R.string.h_asleep, DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(asleep.start))), style = T.Small.copy(color = C.textDim))
                     Tile(Icons.sun, stringResource(R.string.h_morning), Modifier.fillMaxWidth(), C.copper) { c.write { wake() } }
                 }
+                h.woke != null -> {
+                    Text(stringResource(R.string.h_woke, DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(h.woke.ended))), style = T.Small.copy(color = C.textDim))
+                    Tile(Icons.sun, stringResource(R.string.h_morning), Modifier.fillMaxWidth(), C.copper) { c.write { wake() } }
+                }
                 h.surfing != null -> NetAway(h, h.surfing)
                 away == null -> {
                     val bed = Nights.bedtime(h.now) || app.rustle.BuildConfig.EVENING

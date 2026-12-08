@@ -25,7 +25,7 @@
     <string name="n_home">%1$s is home</string>
     <string name="n_home_b">Look in the backpack.</string>
     <string name="n_woke">%1$s is awake</string>
-    <string name="n_woke_b">See how the night went.</string>
+    <string name="n_woke_b">Say good morning to him.</string>
     <string name="h_away">%1$s is out: %2$s</string>
     <string name="h_away_due">Back at %1$s, in %2$d min</string>
     <string name="h_away_free">He\'ll come back when you pick up the phone.</string>
@@ -34,6 +34,7 @@
     <string name="h_call_home">Call him home</string>
     <string name="h_shh">Shh… five more minutes…</string>
     <string name="h_asleep">Went to bed at %1$s. He drops off once the phone is put down; the first unlock after five in the morning wakes him.</string>
+    <string name="h_woke">Woke at %1$s and waits for you to say good morning. Then he will tell you how he slept and hand over what he brought from his dreams.</string>
     <string name="h_morning">Good morning</string>
     <string name="h_scarf">Brr. Good thing I have my scarf. Plug me in?</string>
     <string name="h_full">Full</string>
@@ -134,6 +135,7 @@
     <string name="t_how_long_note">minutes · ∞ until you pick up the phone</string>
     <string name="t_locked_short">first make: %1$s</string>
     <string name="t_found">found %1$d of %2$d</string>
+    <string name="t_found_all">all found ✓ · +1 find</string>
     <string name="t_free_short">no limit</string>
     <string name="t_log_open">Outing log (%1$d)</string>
     <string name="w_place_short">Put in</string>
@@ -229,6 +231,7 @@
     <string name="nd_full_how">Goes down by itself all day long. Feed him from the pantry; dishes from the kitchen fill him up more than plain food.</string>
     <string name="nd_full_does">0–1 crumb: he is hungry and brings one find fewer.</string>
     <string name="mood_plus">Good mood: +1 find</string>
+    <string name="knows_plus">Knows every corner here: +1 find</string>
     <string name="mood_minus">Glum: −1 find</string>
     <string name="hungry_minus">Hungry: −1 find</string>
     <string name="a_intro">Do them before Sunday is out: each one done, he gives you something in return.</string>

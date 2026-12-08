@@ -208,7 +208,10 @@ class AppContainer(context: Context) {
             var inv = s.inv
             var seen = s.seen
             find?.let { f -> inv = inv + (f.key to (inv[f.key] ?: 0) + 1); if (f.key !in seen) seen = seen + (f.key to now) }
+            // a night told about in the morning counts as the day's good morning too
+            val greet = Nights.hourOf(now) in 5..13 && s.morningDay != World.dayOf(now)
             Needs.cheer(s, now, Nights.mood(g, "bed" in s.built)).copy(night = null, inv = inv, seen = seen,
+                morningDay = if (greet) World.dayOf(now) else s.morningDay, mornings = s.mornings + (if (greet) 1 else 0),
                 nights = (listOf(NightLog(n.start, hours, peek, g, find?.key)) + s.nights).take(400)).cared(now)
         }
         got?.let { morning.value = it; Outing.stop(app); Outing.clearBack(app) }
@@ -238,7 +241,7 @@ class AppContainer(context: Context) {
         if (Nights.hourOf(now) !in 5..11) return
         var gift: Find? = null
         store.update { s ->
-            if (!s.onboarded || s.morningDay == day || s.trip?.ended == 0L || s.night?.ended == 0L) return@update s
+            if (!s.onboarded || s.morningDay == day || s.trip?.ended == 0L || s.night != null) return@update s
             val pool = World.open(s).flatMap { Catalog.of(it) }.filter { it.shape.food && it.rare == 1 }
             val f = pool.random(Random(day))
             gift = f
@@ -357,7 +360,11 @@ class AppContainer(context: Context) {
     /** On opening: take what is due, greet the morning, restart the service if the phone killed it mid-outing. */
     suspend fun resume() {
         claimIfBack()
-        claimMorning()
+        // a night that ended on the morning's unlock waits for «Good morning» (#11); only a stale one is told at once
+        store.now().night?.takeIf { it.ended > 0 }?.let { n ->
+            val now = System.currentTimeMillis()
+            if (World.dayOf(n.ended) != World.dayOf(now) || Nights.hourOf(now) >= 14) claimMorning()
+        }
         claimNet()
         greetMorning()
         refreshWeather()

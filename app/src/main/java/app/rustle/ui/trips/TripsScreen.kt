@@ -98,7 +98,7 @@ fun TripsScreen(h: Home, nav: Nav) {
                         Column(Modifier.weight(1f)) {
                             Text(d.name_.of(h.ru), style = T.Name.copy(color = if (open) C.ink else C.muted), maxLines = 1,
                                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-                            Text(if (open) stringResource(R.string.t_found, found, Catalog.of(d).size) else stringResource(R.string.t_locked_short, Catalog.build(d.tool!!)!!.name.of(h.ru)),
+                            Text(if (open && found >= Catalog.of(d).size) stringResource(R.string.t_found_all) else if (open) stringResource(R.string.t_found, found, Catalog.of(d).size) else stringResource(R.string.t_locked_short, Catalog.build(d.tool!!)!!.name.of(h.ru)),
                                 style = T.Small.copy(color = if (open) C.muted else C.emberD), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                         }
                         if (on) Text("✓", style = T.Name.copy(color = C.emberD))
@@ -113,10 +113,11 @@ fun TripsScreen(h: Home, nav: Nav) {
             app.rustle.ui.components.SegChip(if (len == 0) "∞" else "$len", len == minutes, { minutes = len }, m)
         }
         // What it comes to, in one line, and what mood and hunger do to it.
-        val count = (Loot.count(minutes, true, "backpack" in h.s.wear && "backpack" in h.s.built) + Loot.bonus(h.mood, h.full, minutes)).coerceAtLeast(1)
+        val count = (Loot.count(minutes, true, "backpack" in h.s.wear && "backpack" in h.s.built) + Loot.bonus(h.mood, h.full, minutes) + Loot.knowsBonus(district, h.s.seen.keys, minutes)).coerceAtLeast(1)
         Text(if (minutes == 0) stringResource(R.string.t_free_hint) else stringResource(R.string.t_expect, count), style = T.Small.copy(color = C.textDim))
         val mods = listOfNotNull(
             stringResource(R.string.mood_plus).takeIf { h.mood >= Loot.CHEERFUL && minutes >= 25 },
+            stringResource(R.string.knows_plus).takeIf { Loot.knowsBonus(district, h.s.seen.keys, minutes) > 0 },
             stringResource(R.string.mood_minus).takeIf { h.mood <= Loot.GLUM },
             stringResource(R.string.hungry_minus).takeIf { h.full <= Loot.HUNGRY },
         )
