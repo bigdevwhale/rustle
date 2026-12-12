@@ -107,6 +107,12 @@
     <string name="s_where">Where: %1$s</string>
     <string name="s_first">First found %1$s</string>
     <string name="s_have">In the pantry: %1$d</string>
+    <string name="s_went">The last one went %1$s – %2$s</string>
+    <string name="s_went_eat">to %1$s\'s tummy</string>
+    <string name="s_went_on">into «%1$s»</string>
+    <string name="s_went_ask">to the week\'s request</string>
+    <string name="s_went_cloth">into a cloth</string>
+    <string name="w_takes">Will take: %1$s</string>
     <string name="s_uses">Good for: %1$s</string>
     <string name="s_eat">Eat it (+%1$d)</string>
     <string name="w_sub">Make things from finds: tools open new districts, furniture goes into the nook, clothes he wears.</string>

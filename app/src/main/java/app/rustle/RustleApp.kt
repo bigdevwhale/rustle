@@ -87,7 +87,7 @@ class AppContainer(context: Context) {
         val now = System.currentTimeMillis()
         store.update { s ->
             val n = s.inv[f.key] ?: 0
-            if (n <= 0 || f.food <= 0) s else Needs.feed(s, now, f.food, 3).copy(inv = (s.inv + (f.key to n - 1)).filterValues { it > 0 }).cared(now)
+            if (n <= 0 || f.food <= 0) s else Needs.feed(s, now, f.food, 3).copy(inv = (s.inv + (f.key to n - 1)).filterValues { it > 0 }).cared(now).usedFrom(s.inv, "eat", now)
         }
     }
 
@@ -98,8 +98,8 @@ class AppContainer(context: Context) {
             if (!Catalog.canPay(s.inv, d.cost)) s
             else {
                 val made = s.copy(inv = Catalog.pay(s.inv, d.cost), dishes = s.dishes + 1, cooked = s.cooked + (d.key to (s.cooked[d.key] ?: 0) + 1))
-                if (keep) made.copy(larder = made.larder + (d.key to (made.larder[d.key] ?: 0) + 1)).cared(now)
-                else Needs.feed(made, now, d.full, d.mood).cared(now)
+                (if (keep) made.copy(larder = made.larder + (d.key to (made.larder[d.key] ?: 0) + 1)).cared(now)
+                else Needs.feed(made, now, d.full, d.mood).cared(now)).usedFrom(s.inv, "dish:${d.key}", now)
             }
         }
     }
@@ -115,10 +115,11 @@ class AppContainer(context: Context) {
 
     suspend fun build(key: String) {
         val b = Catalog.build(key) ?: return
+        val now = System.currentTimeMillis()
         store.update { s ->
             if (key in s.built || !Catalog.canPay(s.inv, b.cost)) s
             else {
-                val next = s.copy(inv = Catalog.pay(s.inv, b.cost), built = s.built + key)
+                val next = s.copy(inv = Catalog.pay(s.inv, b.cost), built = s.built + key).usedFrom(s.inv, "build:$key", now)
                 // A new thing goes on at once, and a new piece of furniture takes its place.
                 when {
                     b.kind == Kind.WEAR -> next.copy(wear = putOn(next.wear, b.key))
@@ -261,7 +262,7 @@ class AppContainer(context: Context) {
             val since = Requests.start(week)
             val ask = Requests.of(s, now).firstOrNull { it.key == key } ?: return@update s
             if (!ask.done(s, since)) return@update s
-            val paid = if (ask is Ask.Bring) s.copy(inv = Catalog.pay(s.inv, mapOf(ask.shape to ask.n))) else s
+            val paid = if (ask is Ask.Bring) s.copy(inv = Catalog.pay(s.inv, mapOf(ask.shape to ask.n))).usedFrom(s.inv, "ask", now) else s
             val f = Requests.gift(paid, key)
             gift = f
             Needs.cheer(paid, now, 15).copy(requests = paid.requests + (key to now), inv = paid.inv + (f.key to (paid.inv[f.key] ?: 0) + 1),
@@ -272,7 +273,8 @@ class AppContainer(context: Context) {
 
     /** Sews a cloth from threads for the spring-clean (#1). */
     suspend fun sewCloth() {
-        store.update { s -> if (!SpringClean.canSew(s)) s else s.copy(inv = Catalog.pay(s.inv, SpringClean.clothCost), cloths = s.cloths + 1) }
+        val now = System.currentTimeMillis()
+        store.update { s -> if (!SpringClean.canSew(s)) s else s.copy(inv = Catalog.pay(s.inv, SpringClean.clothCost), cloths = s.cloths + 1).usedFrom(s.inv, "cloth", now) }
     }
 
     /** The spring-clean done (#1): the cloth is worn through, he is pleased, and something turns up from under the dust. */

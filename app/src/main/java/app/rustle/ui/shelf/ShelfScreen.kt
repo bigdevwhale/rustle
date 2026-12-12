@@ -79,6 +79,18 @@ fun FindSheet(h: Home, key: String, nav: Nav) {
         Text(stringResource(R.string.s_where, f.district.name_.of(h.ru)), style = T.Body)
         h.s.seen[key]?.let { Text(stringResource(R.string.s_first, DateFormat.getDateInstance(DateFormat.LONG).format(Date(it))), style = T.Small) }
         Text(stringResource(R.string.s_have, h.s.inv[key] ?: 0), style = T.Small)
+        // where the last one went (#18): eaten, cooked, made into something, handed in or sewn
+        h.s.used[key]?.split("|")?.takeIf { it.size == 2 }?.let { (what, at) ->
+            val where = when {
+                what == "eat" -> stringResource(R.string.s_went_eat, h.name)
+                what.startsWith("dish:") -> stringResource(R.string.s_went_on, Catalog.dishes.firstOrNull { it.key == what.removePrefix("dish:") }?.name?.of(h.ru) ?: "?")
+                what.startsWith("build:") -> stringResource(R.string.s_went_on, Catalog.build(what.removePrefix("build:"))?.name?.of(h.ru) ?: "?")
+                what == "ask" -> stringResource(R.string.s_went_ask)
+                else -> stringResource(R.string.s_went_cloth)
+            }
+            val day = at.toLongOrNull()?.let { DateFormat.getDateTimeInstance(DateFormat.LONG, DateFormat.SHORT).format(Date(it)) } ?: ""
+            Text(stringResource(R.string.s_went, where, day), style = T.Small.copy(color = C.textDim))
+        }
         val uses = Catalog.builds.filter { f.shape in it.cost }.map { it.name.of(h.ru) } + Catalog.dishes.filter { f.shape in it.cost }.map { it.name.of(h.ru) }
         if (uses.isNotEmpty()) Text(stringResource(R.string.s_uses, uses.joinToString(", ")), style = T.Small)
         if (f.food > 0 && (h.s.inv[key] ?: 0) > 0 && h.away == null) PixelButton(stringResource(R.string.s_eat, f.food), { c.write { feed(f) } }, Modifier.fillMaxWidth())

@@ -243,6 +243,13 @@ object Catalog {
     /** How many of a shape are in hand. */
     fun have(inv: Map<String, Int>, s: Shape) = inv.entries.sumOf { (k, n) -> if (find(k)?.shape == s) n else 0 }
 
+    /** Which finds [pay] would take, and how many of each (#18), so the button can say so before. */
+    fun takes(inv: Map<String, Int>, cost: Map<Shape, Int>): List<Pair<Find, Int>> {
+        if (!canPay(inv, cost)) return emptyList()
+        val after = pay(inv, cost)
+        return inv.mapNotNull { (k, n) -> val d = n - (after[k] ?: 0); if (d > 0) find(k)?.let { it to d } else null }
+    }
+
     fun canPay(inv: Map<String, Int>, cost: Map<Shape, Int>) = cost.all { (s, n) -> have(inv, s) >= n }
 
     /** Takes [cost] from the inventory, plainest things first (commons before rares). */
@@ -250,7 +257,8 @@ object Catalog {
         val out = inv.toMutableMap()
         for ((s, n) in cost) {
             var left = n
-            for (fd in finds.filter { it.shape == s }.sortedBy { it.rare }) {
+            // the tastiest of the plain ones is kept back for feeding (#18)
+            for (fd in finds.filter { it.shape == s }.sortedWith(compareBy({ it.rare }, { it.food }))) {
                 val k = out[fd.key] ?: 0
                 val take = minOf(k, left)
                 if (take > 0) { out[fd.key] = k - take; left -= take }

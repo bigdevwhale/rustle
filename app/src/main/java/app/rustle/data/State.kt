@@ -126,12 +126,20 @@ data class State(
     val pickMin: Int = -1,
     /** Dishes cooked ahead and put by in the pantry, by key (#3). */
     val larder: Map<String, Int> = emptyMap(),
+    /** Where the last one of each find went (#18), by key: "eat", "dish:<key>", "build:<key>", "ask" or "cloth", a bar and when. */
+    val used: Map<String, String> = emptyMap(),
     /** The lamp switched by hand (#13): on or off, and when; it goes back to switching itself after [LAMP_HOLD]. */
     val lampOn: Boolean = false,
     val lampAt: Long = 0,
 ) {
     /** The lamp as switched by hand, or null when it switches itself. */
     fun lamp(now: Long): Boolean? = lampOn.takeIf { lampAt > 0 && now - lampAt < LAMP_HOLD }
+
+    /** Notes [what] took every find there is less of now than in [before] (#18), so the shelf can say where it went. */
+    fun usedFrom(before: Map<String, Int>, what: String, now: Long): State {
+        val gone = before.filter { (k, n) -> (inv[k] ?: 0) < n }.keys
+        return if (gone.isEmpty()) this else copy(used = used + gone.associateWith { "$what|$now" })
+    }
 }
 
 /** How long a lamp switched by hand stays as it was put. */

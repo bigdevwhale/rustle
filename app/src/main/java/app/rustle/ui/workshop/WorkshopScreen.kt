@@ -75,6 +75,7 @@ fun WorkshopScreen(h: Home) {
                     Text(stringResource(R.string.w_dish, d.full, d.mood), style = T.Small)
                 }
                 Cost(d.cost, have, h.ru)
+                Takes(h, d.cost)
                 val kept = h.s.larder[d.key] ?: 0
                 if (kept > 0) Text(stringResource(R.string.w_in_larder, kept), style = T.Small.copy(color = C.ok))
                 // Eaten straight away, or put by in the pantry and given from the bowl later (#3).
@@ -87,6 +88,14 @@ fun WorkshopScreen(h: Home) {
             }
         }
     }
+}
+
+/** Which finds the button will take (#18), named, so a rare sweet doesn't vanish unnoticed. */
+@Composable
+private fun Takes(h: Home, cost: Map<app.rustle.domain.Shape, Int>) {
+    val t = Catalog.takes(h.s.inv, cost)
+    if (t.isNotEmpty()) Text(stringResource(R.string.w_takes, t.joinToString(", ") { (f, n) -> f.name.of(h.ru) + if (n > 1) " ×$n" else "" }),
+        style = T.Small.copy(color = C.textDim), modifier = Modifier.padding(top = 2.dp))
 }
 
 /** Cloths for the spring-clean (#1): sewn again and again, each one worn out by one clean. */
@@ -143,6 +152,6 @@ private fun BuildCard(h: Home, b: Build, have: (app.rustle.domain.Shape) -> Int,
             }
         }
         // The red counts say what is missing.
-        if (!done) Cost(b.cost, have, h.ru)
+        if (!done) { Cost(b.cost, have, h.ru); Takes(h, b.cost) }
     }
 }

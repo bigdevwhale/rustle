@@ -107,6 +107,12 @@
     <string name="s_where">Где попадается: %1$s</string>
     <string name="s_first">Впервые найдена %1$s</string>
     <string name="s_have">В кладовке: %1$d</string>
+    <string name="s_went">Последняя ушла %1$s – %2$s</string>
+    <string name="s_went_eat">на перекус: её съел %1$s</string>
+    <string name="s_went_on">на «%1$s»</string>
+    <string name="s_went_ask">в просьбу недели</string>
+    <string name="s_went_cloth">на тряпочку</string>
+    <string name="w_takes">Уйдёт: %1$s</string>
     <string name="s_uses">Пойдёт на: %1$s</string>
     <string name="s_eat">Съесть (+%1$d)</string>
     <string name="w_sub">Мастерим из находок: инструменты открывают новые районы, мебель встаёт в домик, одёжку он носит.</string>

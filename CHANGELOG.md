@@ -6,6 +6,17 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. The release notes carry it, and the chat bot posts those lines.
 -->
 
+## [1.6.1] - 2026-12-12
+
+### Fixed
+- **Finds that vanished from the pantry (#18):** a dish, a thing made, the week's request or the widget's «Feed» could take a find with no trace. Now a find's card says where the last one went and when («into «Sweet tea»», «to Rustle's tummy», «to the week's request»), the workshop and the kitchen say under the price which finds the button will take, and of equally plain finds the tastiest is kept back for feeding.
+
+<!-- tg
+Находки больше не пропадают без следа: в карточке видно, куда ушла последняя – на какое блюдо, поделку или перекус
+На кухне и в мастерской под ценой написано, что именно уйдёт
+Вкусное (например, сахарная вата) тратится последним и остаётся на прокорм
+-->
+
 ## [1.6.0] - 2026-12-08
 
 ### Changed
