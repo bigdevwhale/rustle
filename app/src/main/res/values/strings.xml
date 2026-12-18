@@ -28,6 +28,7 @@
     <string name="n_woke_b">Say good morning to him.</string>
     <string name="h_away">%1$s is out: %2$s</string>
     <string name="h_away_due">Back at %1$s, in %2$d min</string>
+    <string name="h_away_soon">Back any moment – in less than a minute</string>
     <string name="h_away_free">He\'ll come back when you pick up the phone.</string>
     <string name="h_away_peek">The screen is on and he keeps looking back. Lock the phone, or in %1$d min he\'ll turn back.</string>
     <string name="h_away_hint">A quick look is fine. If the screen stays on too long, he\'ll turn back.</string>

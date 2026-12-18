@@ -6,6 +6,15 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. The release notes carry it, and the chat bot posts those lines.
 -->
 
+## [1.6.2] - 2026-12-18
+
+### Fixed
+- **The last minute of an outing (#19):** it said «back at 00:07, in 1 min» when the clock already showed 00:07. In the last minute it now says «back any moment – in less than a minute»; before that the minutes are counted up honestly. The same for a trip into the Net.
+
+<!-- tg
+В последнюю минуту вылазки Шуршик больше не обещает «через 1 мин» – пишется «вернётся вот-вот, меньше чем через минуту».
+-->
+
 ## [1.6.1] - 2026-12-12
 
 ### Fixed

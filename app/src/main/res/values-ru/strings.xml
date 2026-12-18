@@ -28,6 +28,7 @@
     <string name="n_woke_b">Пожелай ему доброго утра.</string>
     <string name="h_away">%1$s в пути: %2$s</string>
     <string name="h_away_due">Вернётся в %1$s, через %2$d мин</string>
+    <string name="h_away_soon">Вернётся вот-вот – меньше чем через минуту</string>
     <string name="h_away_free">Вернётся, когда возьмёшь телефон в руки.</string>
     <string name="h_away_peek">Экран горит, а он идёт и оглядывается. Заблокируй телефон, иначе через %1$d мин он повернёт назад.</string>
     <string name="h_away_hint">Ненадолго заглянуть можно. Если экран будет гореть слишком долго, он повернёт назад.</string>

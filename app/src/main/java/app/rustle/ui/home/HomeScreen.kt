@@ -119,8 +119,7 @@ fun HomeScreen(h: Home, phone: Phone, nav: Nav) {
             if (away != null) Panel(Modifier.fillMaxWidth(), fill = C.note) {
                 Text(stringResource(R.string.h_away, h.name, away.district.name_.of(h.ru)), style = T.Name)
                 if (away.minutes > 0) {
-                    val left = ((away.due - h.now) / MIN + 1).coerceAtLeast(1)
-                    Text(stringResource(R.string.h_away_due, DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(away.due)), left), style = T.Small)
+                    Text(dueLine(away.due, h.now), style = T.Small)
                     Bar((h.now - away.start).toFloat() / (away.minutes * MIN), C.copper, Modifier.padding(top = 6.dp))
                 } else Text(stringResource(R.string.h_away_free), style = T.Small)
                 // While the screen is on, how long before he turns back (#2).
@@ -360,13 +359,21 @@ private fun NetCard(h: Home, phone: Phone, done: () -> Unit = {}) {
     }
 }
 
+/** When he'll be back: the time and the minutes left – or, in the last minute, «any moment» (#19), not «in 1 min» at that very minute. */
+@Composable
+private fun dueLine(due: Long, now: Long): String {
+    val ms = due - now
+    return if (ms < MIN) stringResource(R.string.h_away_soon)
+    else stringResource(R.string.h_away_due, DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(due)), ((ms + MIN - 1) / MIN).toInt())
+}
+
 /** While he is in the Net: when he will be back (#1). */
 @Composable
 private fun NetAway(h: Home, start: Long) {
     val due = start + app.rustle.domain.Net.LENGTH
     Panel(Modifier.fillMaxWidth(), fill = C.note) {
         Text(stringResource(R.string.h_net_away, h.name), style = T.Name)
-        Text(stringResource(R.string.h_away_due, DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(due)), ((due - h.now) / MIN + 1).coerceAtLeast(1)), style = T.Small)
+        Text(dueLine(due, h.now), style = T.Small)
         Bar((h.now - start).toFloat() / app.rustle.domain.Net.LENGTH, C.copper, Modifier.padding(top = 6.dp))
         Text(stringResource(R.string.h_net_hint), style = T.Small.copy(color = C.muted), modifier = Modifier.padding(top = 6.dp))
     }

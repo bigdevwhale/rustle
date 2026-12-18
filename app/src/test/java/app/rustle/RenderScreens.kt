@@ -80,6 +80,9 @@ abstract class ScreensBase {
     @Test fun inNet() = screen("12-in-net", Tab.HOME, 16) { it.copy(netAt = at(16) - 3 * MIN, netDay = app.rustle.domain.World.dayOf(at(16))) }
     @Test fun netNews() = screen("13-net-news", Tab.HOME, 16, before = { rule.activity.container.netBack.value = 2 })
     @Test fun clothCard() = screen("14-cloth", Tab.WORKSHOP, scrollTo = if (ru) "В запасе" else "In the drawer")
+    // The last minute of an outing says «any moment», not «in 1 min» (#19); five minutes and a bit say 6.
+    @Test fun awaySoon() = screen("15-away-soon", Tab.HOME, 16) { it.copy(trip = app.rustle.data.Trip(app.rustle.domain.District.entries.first(), at(16) - 30 * MIN + 40_000, 30)) }
+    @Test fun awayLater() = screen("15-away-later", Tab.HOME, 16) { it.copy(trip = app.rustle.data.Trip(app.rustle.domain.District.entries.first(), at(16) - 25 * MIN + 10_000, 30)) }
 }
 
 @Config(sdk = [34], qualifiers = "ru-w411dp-h891dp-xxhdpi")
